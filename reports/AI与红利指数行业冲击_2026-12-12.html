@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 会冲击红利指数吗？｜中证红利与红利低波</title>
+<script defer src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js"></script>
+<style>
+:root{color-scheme:light;--bg:#f3f5f2;--paper:#fff;--ink:#152b29;--muted:#48615c;--line:#d7e2dd;--a:#13766c;--b:#3562a1;--warm:#f6eddb}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.72 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}main{max-width:1100px;margin:auto;padding:40px 24px 64px}header{padding:30px 36px;background:#e7f1eb;border:1px solid var(--line);border-radius:20px}h1{font-size:clamp(28px,5vw,52px);line-height:1.15;margin:.28em 0}h2{font-size:1.5rem;line-height:1.3;margin:0 0 14px}h3{font-size:1.14rem;line-height:1.4;margin:22px 0 6px}p,ul,ol{margin:.55em 0 .85em}a{color:#145d88;text-underline-offset:3px}a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--b);outline-offset:3px}.eyebrow{color:var(--muted);font-size:.84rem;font-weight:750;letter-spacing:.06em}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.card{background:#fff;border-radius:12px;border:1px solid var(--line);padding:12px 16px}.card b{font-size:1.58rem;display:block;color:var(--a);font-variant-numeric:tabular-nums}.card p{font-size:.9rem;margin:0}.panel{background:var(--paper);border-radius:16px;border:1px solid var(--line);margin:18px 0;padding:26px 30px}.meta,small{color:var(--muted);font-size:.88rem}.note{background:var(--warm);border-radius:10px;padding:10px 13px}.tablebox{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.93rem;min-width:530px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:8px 12px;vertical-align:top}thead th{background:#edf3ef}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}caption{text-align:left;color:var(--muted);padding:6px 0}.toolbar{display:flex;gap:8px;margin-top:10px}button{font:inherit;background:#edf3ef;border:1px solid #aabfb7;border-radius:7px;padding:4px 12px;color:var(--ink);cursor:pointer}button[aria-pressed="true"]{background:#d4e9df;border-color:var(--a);font-weight:bold}.legend{display:flex;gap:18px;flex-wrap:wrap;margin:8px 0;color:var(--muted);font-size:.88rem}.legend i{display:inline-block;width:.75em;height:.75em;border-radius:2px;margin-right:5px}.svg-fallback{display:block;width:100%;height:auto;max-width:810px}.flow{display:flex;flex-wrap:wrap;gap:9px;align-items:center;padding:6px 0}.flow span{border:1px solid var(--line);background:#edf3ef;padding:5px 11px;border-radius:8px}.flow b{color:var(--muted)}details{margin-top:14px}summary{cursor:pointer;color:#145d88}code{white-space:normal}footer{font-size:.86rem;color:var(--muted)}[hidden]{display:none!important}@media(max-width:700px){main{padding:16px 12px 36px}header,.panel{padding:18px 15px}.cards{grid-template-columns:1fr;gap:7px}.card b{display:inline;margin-right:8px}.card p{display:inline}.svg-fallback{overflow:visible}}@media print{body{background:#fff}.panel,header{border-radius:0}.toolbar{display:none}a{color:inherit}}
+</style>
+</head>
+<body><main>
+<header><div class="eyebrow">指数研究 · 2026-12-12（北京时间） · 调样前基线</div>
+<h1>AI 会冲击红利指数吗？</h1>
+<p><strong>会，但最重要的不是传统行业被 AI 直接取代，而是银行能不能把提效变成利润、算力新增需求能不能变成分红，以及市场愿意给稳定现金流多少估值。</strong>中证红利（000922）主要看银行、煤炭、交运三条线；红利低波（H30269）的判断则先看银行，尤其是城商行和农商行。</p>
+<div class="cards"><div class="card"><b>54.52%</b><p>H30269 银行权重</p></div><div class="card"><b>57.00%</b><p>000922 银行＋煤炭＋交运</p></div><div class="card"><b>3.52%</b><p>H30269 通信＋电力，不等于纯 AI 敞口</p></div></div>
+<p class="meta">来源：NeoData 2026-11-30 申万行业截面；电力用申万二级，不与其所属公用事业重复相加。</p></header>
+
+<section class="panel" aria-labelledby="exposure"><h2 id="exposure">1. 先看权重：两只指数并不押同一件事</h2>
+<p>低波是选股因子，不是行业分散。调样前，红利低波的银行权重比中证红利高 <strong>29.61 个百分点</strong>；其中城商行与农商行合计 <strong>31.33%</strong>，高于国有大行与股份行合计的 <strong>23.20%</strong>。不能拿大行的 AI 投入和盈利表现外推整个低波指数。</p>
+<div class="toolbar" aria-label="切换行业权重显示方式"><button id="btn-chart" type="button" aria-pressed="true">对比图</button><button id="btn-table" type="button" aria-pressed="false">精确权重</button></div>
+<div id="chart-view"><div class="legend"><span><i style="background:#13766c"></i>中证红利 000922</span><span><i style="background:#3562a1"></i>红利低波 H30269</span></div>
+<div id="echart" style="height:360px" hidden></div>
+<svg id="fallback" class="svg-fallback" viewBox="0 0 660 340" role="img" aria-labelledby="svg-title svg-desc"><title id="svg-title">六个相关行业的指数权重对比</title><desc id="svg-desc">低波银行54.52%，中证红利银行24.91%。中证红利还有煤炭16.95%、交运15.14%。各项准确数值见下表。</desc>
+<g stroke="#d7e2dd"><path d="M114 9v302M194 9v302M274 9v302M354 9v302M434 9v302M514 9v302M594 9v302"/></g>
+<g font-family="sans-serif" font-size="15" fill="#152b29"><text x="5" y="37">银行</text><text x="5" y="87">煤炭</text><text x="5" y="137">交通运输</text><text x="5" y="187">石油石化</text><text x="5" y="237">公用事业</text><text x="5" y="287">通信</text></g>
+<g fill="#13766c"><rect x="114" y="16" width="199.28" height="12"/><rect x="114" y="66" width="135.6" height="12"/><rect x="114" y="116" width="121.12" height="12"/><rect x="114" y="166" width="46.48" height="12"/><rect x="114" y="216" width="7.6" height="12"/></g>
+<g fill="#3562a1"><rect x="114" y="31" width="436.16" height="12"/><rect x="114" y="131" width="31.6" height="12"/><rect x="114" y="181" width="37.52" height="12"/><rect x="114" y="231" width="31.2" height="12"/><rect x="114" y="281" width="12.64" height="12"/></g>
+<g fill="#48615c" text-anchor="middle" font-size="13" font-family="sans-serif"><text x="114" y="330">0%</text><text x="194" y="330">10%</text><text x="274" y="330">20%</text><text x="354" y="330">30%</text><text x="434" y="330">40%</text><text x="514" y="330">50%</text><text x="594" y="330">60%</text></g></svg></div>
+<noscript><p class="meta">页面未启用脚本，可以展开下方完整数据表。</p></noscript>
+<details id="weights"><summary>查阅全部行业权重和样本数</summary><div class="tablebox"><table><caption>申万一级行业 · 2026-11-30 · — 表示该截面没有该行业样本</caption><thead><tr><th>行业</th><th class="num">000922 权重 / 家数</th><th class="num">H30269 权重 / 家数</th></tr></thead><tbody>
+<tr><th>银行</th><td class="num">24.91% / 23</td><td class="num">54.52% / 25</td></tr>
+<tr><th>煤炭</th><td class="num">16.95% / 14</td><td class="num">—</td></tr>
+<tr><th>交通运输</th><td class="num">15.14% / 12</td><td class="num">3.95% / 2</td></tr>
+<tr><th>石油石化</th><td class="num">5.81% / 4</td><td class="num">4.69% / 2</td></tr>
+<tr><th>纺织服饰</th><td class="num">5.08% / 5</td><td class="num">—</td></tr>
+<tr><th>基础化工</th><td class="num">4.16% / 5</td><td class="num">1.14% / 1</td></tr>
+<tr><th>传媒</th><td class="num">3.64% / 5</td><td class="num">3.15% / 2</td></tr>
+<tr><th>建筑材料</th><td class="num">3.35% / 4</td><td class="num">1.89% / 1</td></tr>
+<tr><th>有色金属</th><td class="num">2.95% / 4</td><td class="num">—</td></tr>
+<tr><th>钢铁</th><td class="num">2.58% / 2</td><td class="num">1.48% / 1</td></tr>
+<tr><th>建筑装饰</th><td class="num">2.21% / 3</td><td class="num">6.06% / 4</td></tr>
+<tr><th>非银金融</th><td class="num">2.16% / 2</td><td class="num">1.64% / 1</td></tr>
+<tr><th>环保</th><td class="num">1.88% / 2</td><td class="num">1.61% / 1</td></tr>
+<tr><th>机械设备</th><td class="num">1.67% / 3</td><td class="num">1.67% / 1</td></tr>
+<tr><th>家用电器</th><td class="num">1.10% / 1</td><td class="num">4.20% / 2</td></tr>
+<tr><th>房地产</th><td class="num">1.07% / 2</td><td class="num">2.14% / 1</td></tr>
+<tr><th>食品饮料</th><td class="num">1.02% / 1</td><td class="num">—</td></tr>
+<tr><th>商贸零售</th><td class="num">1.02% / 2</td><td class="num">—</td></tr>
+<tr><th>公用事业</th><td class="num">0.95% / 2</td><td class="num">3.90% / 2</td></tr>
+<tr><th>农林牧渔</th><td class="num">0.82% / 1</td><td class="num">1.64% / 1</td></tr>
+<tr><th>汽车</th><td class="num">0.65% / 1</td><td class="num">—</td></tr>
+<tr><th>轻工制造</th><td class="num">0.49% / 1</td><td class="num">—</td></tr>
+<tr><th>医药生物</th><td class="num">0.39% / 1</td><td class="num">4.76% / 2</td></tr>
+<tr><th>通信</th><td class="num">—</td><td class="num">1.58% / 1</td></tr>
+<tr><th>合计（逐行四舍五入后）</th><td class="num">100.00% / 100</td><td class="num">100.02% / 50</td></tr>
+</tbody></table></div></details>
+<p class="meta">二级拆分，仅用于解释一级行业：000922 交运为航运港口 7.02%、物流 4.07%、铁路公路 4.04%；H30269 交运为铁路公路，公用事业为电力 1.94%、燃气 1.96%；000922 当期公用事业仅燃气。两指数传媒均为出版。银行细分：国有大行 6.79% / 12.08%，股份行 7.12% / 11.12%，城商行 8.83% / 22.87%，农商行 2.17% / 8.46%（000922 / H30269，舍入可能有差）。</p>
+<p class="note"><strong>不把 11 月的行业权重写成调样后权重。</strong><a href="https://www.csindex.com.cn/zh-CN/indices/index#/about/newsDetail?id=3006308">中证指数 11 月 20 日公告</a>与<a href="https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-12-10/563020_20261210_HUFS.pdf">易方达 12 月 10 日公告</a>确认，H30269 新规于 12 月 14 日实施：选样第一步改为三年平均股利支付率大于 0 且小于 1；单股权重上限为 10%、样本在指数中总市值占比的 8 倍、近 3 个月日均成交额占比的 4 倍三者取低。单股上限不是银行行业上限。剔除一批银行或限制小票权重，都不能单独推导银行总体权重。本研究未取得经验证的调样后正式行业权重。</p>
+</section>
+
+<section class="panel"><h2>2. 银行：AI 先替代任务，不是替代资产负债表</h2>
+<div class="flow" aria-label="银行传导链"><span>客服、文档、信审提效</span><b>→</b><span>实际节省费用、改善信用成本</span><b>→</b><span>利润与资本缓冲</span><b>→</b><span>普通股分红</span></div>
+<p>高频规则明确的环节更易落地：凭证提取、客服辅助、材料初审、合规检索。<a href="https://www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-29/601398_20260829_FWK5.pdf">工商银行（601398）2026 半年报</a>披露，部分凭证识别场景单笔处理速度较人工快 25 倍；同期集团业务及管理费仍同比增长 2.8%，信用减值损失增长 22.1%。三项都是披露事实，但不能相互硬归因。<a href="https://www.gsb.stanford.edu/faculty-research/publications/generative-ai-work">QJE 2025 年客服研究</a>发现在一家公司的 5,172 名客服中，每小时解决问题数平均增约 15%，也不是银行减员率、费用降幅或利润增幅。</p>
+<p><strong>量级检验：</strong><a href="https://www.cnfin.com/announ/detail/index.html?id=840474696284&amp;code=600919&amp;dannoun=lcdetail&amp;announ=lc">江苏银行（600919）2026 半年报摘要</a>披露，集团半年营收 489.52 亿元，成本收入比 20.43%，年化净息差 1.64%，平均生息资产约 4.75 万亿元；期末核心一级资本充足率 8.67%，上年末 8.93%。假设相关费用中 10% 是 AI 可覆盖范围、该部分净节省 10%，则半年税前节省约 <strong>1.0 亿元</strong>（489.52 × 20.43% × 10% × 10%）。在相同资产基数下，年化净息差下行 10 个基点，半年税前利息净收益量级约少 <strong>23.8 亿元</strong>（约 4.75 万亿元 × 0.10% × 0.5）。这是用来比较数量级的假设，不预测江苏银行表现，也不计资产增长、结构变化与税费。</p>
+<p>AI 不直接替代存款基础、信贷资金、资本监管和牌照，但可能把客户入口交给第三方智能助手，压低获客或财富管理的议价权；信审模型误判、供应商依赖和集中投向算力项目也可能提高损失。城商行、农商行若缺少数据、技术规模或独立验证能力，未必能复制大行降本。<strong>真正的利好证据</strong>是净节省可复核、同口径费用增速下行，同时逾期和信用成本没有恶化、核心一级资本与派息保持稳定。不能套用普通企业的自由现金流公式评估银行派息。</p>
+</section>
+
+<section class="panel"><h2>3. 煤炭、电力、运营商：有新增需求，未必有新增股息</h2>
+<h3>电力与煤炭：还有地区、合约和价格三关</h3>
+<p><a href="https://www.iea.org/reports/energy-and-ai/executive-summary">IEA《Energy and AI》2025 年报告</a>：全球<strong>全部数据中心</strong>用电从 2024 年约 415 TWh 到 2030 年基准约 945 TWh，AI 是主要驱动之一。<a href="https://www.iea.org/reports/energy-and-ai/energy-supply-for-ai">中国供给分解</a>中，2024 至 2030 年为数据中心供电的煤电和可再生能源，年发电量各增加接近 90 TWh。这是物理供电结构的建模情景，不是 AI 专用用电、购电合同或特定上市公司业绩预测。</p>
+<p>对电企，要看数据中心在哪并网、供应合同归谁、新负荷能否提高已有设备利用小时、结算电价和燃料成本、需要多少增量资本开支。<a href="https://www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-28/600863_20260828_ZMK5.pdf">华能蒙电（600863）2026 半年报</a>的两项不同市场结算电价分别为 300.25 和 344.80 元/千千瓦时（不含税），入炉标煤单价同比降 7.54%；公司同期仍描述电量、电价双降。行业用电需求不能直接映射到某家电厂收入。对煤企，还要看动力煤与炼焦煤、长协与现货、销量与售价。中国神华（601088）2026 三季报披露，前三季度自产动力煤中的电煤中长期销量为 311.4 百万吨、占公司总煤炭销量 67.6%；该部分披露价格为 361 元/吨（不含税，<a href="https://hk.csec.com/zgshww/dqbg/tzzgxList.shtml">公司定期报告</a>）。这不是整个板块的长协比例，也不证明销量由 AI 驱动。电力消耗不是石油需求；有色、钢铁和建材则看产品规格、项目地理和实际订单，不能把数据中心增量等比例外推给大宗板块。</p>
+<h3>运营商：最直接收到订单，也最容易先付现金</h3>
+<p><a href="https://www.chinamobileltd.com/sc/ir/sse_filings/sca260814.pdf">中国移动（600941）2026 半年报</a>披露，智算服务收入 53 亿元、同比 +130.1%，但只约占集团营收 5380.35 亿元的 <strong>0.99%</strong>；广义算力服务收入 529 亿元，不等于纯 AI 收入。公司披露经营现金净流入约 1149 亿元、自由现金流约 539 亿元，中期每股派息 2.51 元人民币、人民币口径同比 +0.3%；同期业绩说明披露总资本开支约 610 亿元。半年报把经营现金流改善主要归于应收、应付管理，不能归给 AI。算力资本开支是否挤压分红，取决于它是替换原有网络投资还是推高总投入，以及设备折旧、租赁、价格和回款能否覆盖。比增速更有用的是实际付费使用率、单位算力毛利、回款周期、扣维持性和增长性投入后的现金，以及全年的分红覆盖。</p>
+<p class="meta">成员交叉检查：NeoData 个股记录标注成分日期 2026-12-11，H30269 返回中国移动 1.58%、华能蒙电 1.94%，且与 11-30 各仅一只成分的行业权重相符。供应商未给出独立的权重更新时间，此记录不能确认为新规生效后的官方截面。</p>
+</section>
+
+<section class="panel"><h2>4. 交运、出版和其他行业：谁能保住降本的好处？</h2>
+<div class="tablebox"><table><thead><tr><th>行业</th><th>业务变化与反向风险</th><th>看什么才算兑现</th></tr></thead><tbody>
+<tr><th>交通运输</th><td>航线优化、装载率、预测维护可降本；航运利润仍受运价、运力和贸易周期主导。高速公路按通行量收费，自动驾驶更多改变成本和出行量，未必削弱路权；物流竞争可能把节省让给客户。</td><td>单箱收入和成本、运力/利用率、船队投资与航运现金流；收费公路看车流和维护支出。</td></tr>
+<tr><th>出版</th><td>两只指数的传媒权重均来自出版。标准化教辅、信息检索和通用内容较易被替代；授权版权、认可教材、发行渠道不等同于文稿生成。AI 可省编校成本，也可让平台截留流量、压低可收费内容的单价。</td><td>分业务销量、价格、数字回款、版权收入与分部毛利，不能用 AI 项目数量替代。</td></tr>
+<tr><th>建筑装饰、建材、机械</th><td>算力设施给具备电气、冷却或机电总包能力的公司带来订单。通用建筑、机械、水泥的权重不是数据中心订单权重；若垫资、低价竞标，量增也不一定改善现金。</td><td>相关订单占比、项目毛利、回款、应收及资本投入；把普通房建周期分开。</td></tr>
+<tr><th>家电、纺织、消费</th><td>需求预测、库存管理、质检和营销可能降本；行业普及后收益可能通过低价传给消费者。产品加了 AI 不等于存在溢价。</td><td>库存周转、退货率、毛利、客单价与渠道费率。</td></tr>
+<tr><th>医药、非银金融</th><td>这一截面的低波医药是中药，不应按 AI 创新药逻辑估算；保险可改善客服、核赔和反欺诈，但定价风险、投资收益及偿付能力对分红更重要。</td><td>中药看核心产品量价与费用；保险看承保盈利、赔付、资本与现金分红。</td></tr>
+</tbody></table></div>
+<p><strong>交运的反例：</strong><a href="https://hold.coscoshipping.com/cms_files/filemanager/1631/attach/20264/FF2678CE3859796F990ACB87D1088381.pdf">中远海控（601919）2026 半年报摘要</a>及<a href="https://www.cnfin.com/announ/detail/index.html?dannoun=lcdetail&amp;id=841265171816">半年报全文</a>显示，集装箱货量同比 +7.52%，但集团国际航线单箱收入 1180.68 美元、上年同期 1205.95 美元；集装箱航运业务 EBIT 利润率由 20.52% 降至 14.15%。这说明货量和效率不能替代运价、成本和投资周期分析，不是 AI 导致利润率下降的证据。</p>
+</section>
+
+<section class="panel"><h2>5. 指数敏感性：分开算价格、分红与估值</h2>
+<p>用 11-30 权重固定、其余不动，不假设行业价格冲击由 AI 引起，不含利率、相关性、ETF 跟踪误差或调样。这不是收益预测。</p>
+<div class="tablebox"><table><thead><tr><th>单独施加的假设</th><th class="num">000922 价格影响</th><th class="num">H30269 价格影响</th></tr></thead><tbody>
+<tr><th>全部银行成分股价格下跌 10%</th><td class="num">−2.49 个百分点</td><td class="num">−5.45 个百分点</td></tr>
+<tr><th>全部煤炭成分股价格上涨 10%</th><td class="num">+1.70 个百分点</td><td class="num">0</td></tr>
+<tr><th>全部出版成分股价格下跌 20%</th><td class="num">−0.73 个百分点</td><td class="num">−0.63 个百分点</td></tr>
+<tr><th>通信和电力成分股价格均上涨 10%（不含燃气）</th><td class="num">0</td><td class="num">+0.35 个百分点</td></tr>
+</tbody></table></div>
+<p><strong>分红不能直接用上表价格权重计算。</strong>给定基期同日指数权重 <code>wᵢ</code>、股息率 <code>yᵢ</code>，固定成分和持股数量，则个股在组合基期股息的贡献份额为 <code>wᵢ × yᵢ / Σ(wⱼ × yⱼ)</code>。用该份额乘每股股息相对变化并相加，才是组合现金股息的相对变化。比如假设银行贡献 60% 的基期股息、银行每股股息都少 10%，组合股息约少 6%；60% 仅为示例。本次未获得同日全成分可靠股息数据，不报指数实际股息冲击。指数现金股息也不等于 ETF 当期宣派现金。</p>
+<p><strong>短期看定价，中期看经营，长期看利润归谁。</strong>数周内 AI 热点或风险偏好变化，能让红利相对落后，即使现金分红未变；AI 回撤时反过来，也不保证红利绝对上涨。接下来几个财报期看净息差、信用成本、投入与现金覆盖。再往后看客户入口是否迁移、电源结构与竞争格局是否改变。历史 PE 分位衡量相对估值，不是 AI 冲击或回落概率；若要归因，至少控制银行、煤炭、交运、利率和调样等同期因素。</p>
+</section>
+
+<section class="panel"><h2>6. 哪些信息会改变结论？</h2>
+<ol><li><strong>先更新敞口：</strong>取 12 月 14 日及后续的中证正式权重，在同一行业分类重算大行、股份行、城商行和农商行，再与本页 11 月截面对比。媒体或机构模拟、拟生效名单不是正式实际权重。</li><li><strong>再验银行兑现：</strong>如果多家高权重银行连续披露扣除 AI 投入后的净降本、信用成本未恶化、核心一级资本缓冲没有变薄、每股股息稳定增长，才有理由上调 AI 对红利低波分红的贡献判断。若资本缓冲收窄、派息率或每股股利下滑，不能用 AI 场景数量抵消。</li><li><strong>资源与运营商走订单到现金：</strong>核实对应上市公司的供电或算力合同、实际用量、单位毛利与回款，扣除相关投入，再看分红覆盖。若只是装机或签约增长、现金覆盖反而走弱，不把它计作分红利好。</li><li><strong>出版和交运做对照：</strong>按教材/教辅/通用出版、航运/公路/物流分开看；若同类公司每单位收入、毛利和现金回报持续走弱，再辨别是 AI 替代、宏观周期还是价格战。</li></ol>
+<p><strong>结论：</strong>没有证据表明 AI 正在系统性削弱这两只指数的派息能力，也没有证据表明算力需求足以让它们变成 AI 受益指数。基于调样前权重，低波的首要风险是银行利润和资本约束的集中暴露；中证红利更多还要承受煤价、运价和资本开支周期。这是一份学习研究，不改变持仓、定投或 T 仓规则。</p>
+</section>
+<footer><p>行业数据：NeoData「指数行业分布」2026-11-30，000922.SH 与 H30269.CS；取申万一级 <code>shenwan_industry_weight</code>，不是总市值或自由流通市值占比，二级只拆解。中证官网可独立查阅 <a href="https://www.csindex.com.cn/#/indices/family/detail?indexCode=000922">000922</a> 和 <a href="https://www.csindex.com.cn/#/indices/family/detail?indexCode=H30269">H30269</a> 的样本及权重；官网会更新，且中证行业分类与申万不同。公司来源和时间已就近标注。</p>
+<p><strong>免责声明</strong>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。</p></footer>
+</main>
+<script>
+window.addEventListener('load', () => {
+  const chartView = document.getElementById('chart-view');
+  const chartNode = document.getElementById('echart');
+  const fallback = document.getElementById('fallback');
+  const weights = document.getElementById('weights');
+  const buttons = [document.getElementById('btn-chart'), document.getElementById('btn-table')];
+  let chart;
+  const show = (table) => {
+    chartView.hidden = table;
+    weights.open = table;
+    buttons[0].setAttribute('aria-pressed', String(!table));
+    buttons[1].setAttribute('aria-pressed', String(table));
+    if (!table && chart) chart.resize();
+  };
+  buttons[0].addEventListener('click', () => show(false));
+  buttons[1].addEventListener('click', () => show(true));
+  if (!window.echarts) return;
+  try {
+    chartNode.hidden = false;
+    chart = window.echarts.init(chartNode, null, {renderer: 'svg'});
+    chart.setOption({
+      animation: false, color: ['#13766c', '#3562a1'],
+      tooltip: {trigger: 'axis', valueFormatter: (v) => `${Number(v).toFixed(2)}%`},
+      grid: {left: 92, right: 29, top: 12, bottom: 36},
+      xAxis: {type: 'value', min: 0, max: 60, interval: 10, axisLabel: {formatter: '{value}%'}},
+      yAxis: {type: 'category', inverse: true, data: ['银行', '煤炭', '交通运输', '石油石化', '公用事业', '通信']},
+      series: [
+        {type: 'bar', name: '000922', data: [24.91, 16.95, 15.14, 5.81, 0.95, 0]},
+        {type: 'bar', name: 'H30269', data: [54.52, 0, 3.95, 4.69, 3.90, 1.58]}
+      ]
+    });
+    fallback.hidden = true;
+    window.addEventListener('resize', () => { if (!chartView.hidden) chart.resize(); });
+  } catch (e) {
+    if (chart) { try { chart.dispose(); } catch (_) {} }
+    chart = undefined;
+    chartNode.hidden = true;
+    fallback.hidden = false;
+  }
+});
+</script>
+</body></html>
